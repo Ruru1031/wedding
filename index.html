@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ming & Ruru Wedding Invitation | 2027.04.17</title>
+    
+    <!-- Google Fonts: Cormorant Garamond & Noto Serif TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+TC:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        morandi: {
+                            warm: '#d4a373',      // 莫蘭迪暖陽金棕
+                            sage: '#8da399',      // 莫蘭迪鼠尾草綠
+                            cream: '#faf8f5',     // 溫潤奶油白底
+                            sand: '#f0ebe1',      // 淺沙色
+                            charcoal: '#4a4643',  // 柔和深灰文字
+                            muted: '#8c8580',     // 輔助灰
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+                        en: ['"Cormorant Garamond"', 'serif'],
+                        zh: ['"Noto Serif TC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 全域基礎設定 */
+        body {
+            background-color: #faf8f5;
+            color: #4a4643;
+            font-family: 'Noto Serif TC', 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+        }
+
+        /* 藝術感倒數計時器：白色微光卡片 */
+        .countdown-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 12px 32px -6px rgba(212, 163, 115, 0.16), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .countdown-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 36px -6px rgba(212, 163, 115, 0.22), 0 6px 14px -2px rgba(0, 0, 0, 0.06);
+        }
+
+        /* 摺疊面板 (Accordion) 平滑動畫 */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .accordion-item.active .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+        .accordion-icon {
+            transition: transform 0.35s ease;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* 手機版防斷行專用類別 */
+        .no-wrap-text {
+            white-space: nowrap;
+        }
+
+        /* 淡入顯示動畫 */
+        .fade-section {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+        }
+        .fade-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 自訂輸入框聚焦樣式 */
+        .form-input:focus {
+            outline: none;
+            border-color: #d4a373;
+            box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.15);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-morandi-warm/20 selection:text-morandi-charcoal">
+
+    <!-- 頂端固定毛玻璃導航列 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-md border-b border-morandi-warm/15 transition-all duration-300">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <a href="#hero" class="font-en text-xl sm:text-2xl tracking-[0.15em] text-morandi-charcoal font-medium no-wrap-text">
+                M & R
+            </a>
+            <div class="flex items-center space-x-5 sm:space-x-8 text-xs sm:text-sm tracking-[0.15em] text-morandi-charcoal/80">
+                <a href="#about" class="hover:text-morandi-warm transition-colors no-wrap-text">關於我們</a>
+                <a href="#details" class="hover:text-morandi-warm transition-colors no-wrap-text">婚禮詳情</a>
+                <a href="#rsvp" class="px-4 py-1.5 rounded-full border border-morandi-warm/50 text-morandi-warm hover:bg-morandi-warm hover:text-white transition-all no-wrap-text">出席回函</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首頁全螢幕封面區塊 -->
+    <header id="hero" class="relative w-full min-h-screen flex flex-col justify-center items-center overflow-hidden">
+        <!-- 封面背景圖與柔和遮罩 -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://i.postimg.cc/25bk3wM6/1224.jpg" 
+                alt="Ming & Ruru Wedding Cover" 
+                class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
+                onerror="this.src='https://placehold.co/1200x1600/f0ebe1/8c8580?text=Ming+%26+Ruru';"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-black/20 to-black/55"></div>
+        </div>
+
+        <!-- 封面文字內容 -->
+        <div class="relative z-10 text-center px-6 text-white mt-12">
+            <p class="font-en text-xs sm:text-sm tracking-[0.35em] uppercase opacity-90 mb-4">We Are Getting Married</p>
+            <h1 class="font-en text-5xl sm:text-7xl md:text-8xl font-light tracking-[0.12em] mb-6 drop-shadow-sm">
+                Ming <span class="text-morandi-warm italic font-normal">&</span> Ruru
+            </h1>
+            <div class="w-16 h-[1px] bg-white/60 mx-auto mb-6"></div>
+            <p class="font-en text-lg sm:text-2xl tracking-[0.25em] font-light">2027 . 04 . 17</p>
+            <p class="text-xs sm:text-sm tracking-[0.2em] mt-2 opacity-90">SATURDAY AT 12:00 PM</p>
+        </div>
+
+        <!-- 向下滑動提示 -->
+        <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-white/80 hover:text-white transition-colors flex flex-col items-center gap-2 animate-bounce">
+            <span class="font-en text-[10px] tracking-[0.25em] uppercase">Scroll</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </a>
+    </header>
+
+    <!-- 關於我們與靈魂標語區塊 -->
+    <section id="about" class="py-20 sm:py-28 px-6 max-w-3xl mx-auto text-center fade-section">
+        <p class="font-en text-xs sm:text-sm tracking-[0.3em] text-morandi-sage uppercase mb-3">Our Story</p>
+        <h2 class="text-2xl sm:text-3xl font-light tracking-[0.2em] text-morandi-charcoal mb-8">關於我們</h2>
+        
+        <div class="relative py-8 px-6 sm:px-10 rounded-3xl bg-white/60 border border-morandi-warm/15 shadow-sm">
+            <span class="font-en text-5xl text-morandi-warm/30 absolute top-2 left-5 leading-none">“</span>
+            <p class="text-base sm:text-xl leading-relaxed sm:leading-loose tracking-[0.12em] text-morandi-charcoal font-light">
+                一屋二人，三餐四季。<br>
+                往後日子，有你同席。
+            </p>
+            <span class="font-en text-5xl text-morandi-warm/30 absolute -bottom-2 right-5 leading-none">”</span>
+        </div>
+        <p class="mt-8 text-sm sm:text-base text-morandi-muted leading-relaxed tracking-[0.08em]">
+            在這個溫暖的春日午後，我們誠摯地邀請您蒞臨，<br class="hidden sm:inline">
+            一同見證我們人生中最重要的一刻，分享這份純粹的喜悅。
+        </p>
+    </section>
+
+    <!-- 藝術感倒數計時器區塊 -->
+    <section class="py-12 px-4 sm:px-6 max-w-4xl mx-auto fade-section">
+        <div class="text-center mb-10">
+            <p class="font-en text-xs tracking-[0.3em] text-morandi-warm uppercase mb-2">Save The Date</p>
+            <h3 class="text-lg sm:text-xl font-light tracking-[0.2em] text-morandi-charcoal">距離我們步入禮堂</h3>
+        </div>
+
+        <!-- 獨立白色微光卡片倒數器 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-3xl mx-auto">
+            <!-- Days -->
+            <div class="countdown-card rounded-2xl p-4 sm:p-5 flex items-center justify-center gap-3 sm:gap-4">
+                <span id="days" class="font-en text-3xl sm:text-5xl font-light text-morandi-warm w-12 sm:w-16 text-center tabular-nums">00</span>
+                <div class="h-8 sm:h-10 w-[1px] bg-morandi-warm/30"></div>
+                <div class="flex flex-col text-left">
+                    <span class="font-en text-[10px] sm:text-xs tracking-[0.15em] text-morandi-muted uppercase">Days</span>
+                    <span class="text-xs sm:text-sm text-morandi-charcoal tracking-[0.1em]">天</span>
+                </div>
+            </div>
+
+            <!-- Hours -->
+            <div class="countdown-card rounded-2xl p-4 sm:p-5 flex items-center justify-center gap-3 sm:gap-4">
+                <span id="hours" class="font-en text-3xl sm:text-5xl font-light text-morandi-sage w-12 sm:w-16 text-center tabular-nums">00</span>
+                <div class="h-8 sm:h-10 w-[1px] bg-morandi-sage/30"></div>
+                <div class="flex flex-col text-left">
+                    <span class="font-en text-[10px] sm:text-xs tracking-[0.15em] text-morandi-muted uppercase">Hours</span>
+                    <span class="text-xs sm:text-sm text-morandi-charcoal tracking-[0.1em]">時</span>
+                </div>
+            </div>
+
+            <!-- Minutes -->
+            <div class="countdown-card rounded-2xl p-4 sm:p-5 flex items-center justify-center gap-3 sm:gap-4">
+                <span id="minutes" class="font-en text-3xl sm:text-5xl font-light text-morandi-warm w-12 sm:w-16 text-center tabular-nums">00</span>
+                <div class="h-8 sm:h-10 w-[1px] bg-morandi-warm/30"></div>
+                <div class="flex flex-col text-left">
+                    <span class="font-en text-[10px] sm:text-xs tracking-[0.15em] text-morandi-muted uppercase">Mins</span>
+                    <span class="text-xs sm:text-sm text-morandi-charcoal tracking-[0.1em]">分</span>
+                </div>
+            </div>
+
+            <!-- Seconds -->
+            <div class="countdown-card rounded-2xl p-4 sm:p-5 flex items-center justify-center gap-3 sm:gap-4">
+                <span id="seconds" class="font-en text-3xl sm:text-5xl font-light text-morandi-sage w-12 sm:w-16 text-center tabular-nums">00</span>
+                <div class="h-8 sm:h-10 w-[1px] bg-morandi-sage/30"></div>
+                <div class="flex flex-col text-left">
+                    <span class="font-en text-[10px] sm:text-xs tracking-[0.15em] text-morandi-muted uppercase">Secs</span>
+                    <span class="text-xs sm:text-sm text-morandi-charcoal tracking-[0.1em]">秒</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 婚禮詳情：垂直 V-Card 設計 -->
+    <section id="details" class="py-20 px-4 sm:px-6 max-w-2xl mx-auto fade-section">
+        <div class="text-center mb-12">
+            <p class="font-en text-xs sm:text-sm tracking-[0.3em] text-morandi-sage uppercase mb-3">Wedding Details</p>
+            <h2 class="text-2xl sm:text-3xl font-light tracking-[0.2em] text-morandi-charcoal">婚禮詳情</h2>
+        </div>
+
+        <div class="space-y-6">
+            <!-- V-Card 1: 日期與時間 -->
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-morandi-warm/15 text-center transition-all hover:shadow-md">
+                <div class="w-12 h-12 rounded-full bg-morandi-cream flex items-center justify-center mx-auto mb-4 text-morandi-warm">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <h3 class="font-en text-sm tracking-[0.25em] text-morandi-muted uppercase mb-2">Date & Time</h3>
+                <p class="text-xl sm:text-2xl font-medium text-morandi-charcoal tracking-[0.1em] mb-1">2027年 04月 17日 (六)</p>
+                <p class="text-sm sm:text-base text-morandi-muted tracking-[0.08em]">11:30 迎賓入席 ｜ 12:00 午宴開始</p>
+            </div>
+
+            <!-- V-Card 2: 宴客地點與交通指引摺疊面板 -->
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-morandi-sage/20 text-center transition-all hover:shadow-md">
+                <div class="w-12 h-12 rounded-full bg-morandi-cream flex items-center justify-center mx-auto mb-4 text-morandi-sage">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="font-en text-sm tracking-[0.25em] text-morandi-muted uppercase mb-2">Venue</h3>
+                <p class="text-xl sm:text-2xl font-medium text-morandi-charcoal tracking-[0.1em] mb-2">
+                    <span class="no-wrap-text">新竹市芙莉嘉</span>
+                </p>
+                <p class="text-sm sm:text-base text-morandi-muted tracking-[0.06em] mb-6">
+                    <span class="no-wrap-text">新竹市東區</span><span class="no-wrap-text">埔頂里公道五路二段105號</span>
+                </p>
+
+                <!-- 摺疊式面板 (Accordion) 交通指引 -->
+                <div class="accordion-item text-left border-t border-morandi-sand pt-4 mt-4">
+                    <button type="button" class="accordion-trigger w-full flex items-center justify-between py-2 px-3 rounded-xl hover:bg-morandi-cream transition-colors focus:outline-none">
+                        <span class="text-sm sm:text-base font-medium text-morandi-sage tracking-[0.1em] flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                            </svg>
+                            查看詳細交通指引
+                        </span>
+                        <svg class="accordion-icon w-5 h-5 text-morandi-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <div class="pt-4 pb-2 px-3 space-y-4 text-sm text-morandi-charcoal/90 leading-relaxed">
+                                <div class="flex items-start gap-3">
+                                    <span class="px-2 py-0.5 rounded bg-morandi-warm/15 text-morandi-warm text-xs font-medium no-wrap-text mt-0.5">開車</span>
+                                    <p>
+                                        國道一號下 <span class="font-medium no-wrap-text">新竹交流道（往竹北/公道五路）</span>，沿 <span class="no-wrap-text">公道五路二段</span> 行駛約 3 分鐘即可抵達；導航請設定 <span class="font-medium no-wrap-text">新竹市芙莉嘉</span>。
+                                    </p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span class="px-2 py-0.5 rounded bg-morandi-warm/15 text-morandi-warm text-xs font-medium no-wrap-text mt-0.5">停車</span>
+                                    <p>
+                                        附設特約停車場，婚宴賓客可享 3 小時免費停車折抵。
+                                    </p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span class="px-2 py-0.5 rounded bg-morandi-sage/15 text-morandi-sage text-xs font-medium no-wrap-text mt-0.5">高鐵/台鐵</span>
+                                    <p>
+                                        搭乘至 <span class="font-medium no-wrap-text">高鐵新竹站</span> 或 <span class="font-medium no-wrap-text">台鐵新竹站</span> 後，轉乘計程車車程約 15 分鐘即可抵達會場。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- V-Card 3: 午宴 Dress Code -->
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-morandi-warm/15 text-center transition-all hover:shadow-md">
+                <h3 class="font-en text-sm tracking-[0.25em] text-morandi-muted uppercase mb-2">Dress Code</h3>
+                <p class="text-lg sm:text-xl font-medium text-morandi-charcoal tracking-[0.12em] mb-5">
+                    綠色 / 奶茶色 / 香檳白
+                </p>
+                <div class="flex justify-center items-center gap-5 sm:gap-7">
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#8da399] shadow-inner border-2 border-white ring-1 ring-morandi-sage/30"></span>
+                        <span class="text-xs text-morandi-muted tracking-wider no-wrap-text">莫蘭迪綠</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#d4a373] shadow-inner border-2 border-white ring-1 ring-morandi-warm/30"></span>
+                        <span class="text-xs text-morandi-muted tracking-wider no-wrap-text">溫暖奶茶</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#f5efe6] shadow-inner border-2 border-white ring-1 ring-morandi-sand"></span>
+                        <span class="text-xs text-morandi-muted tracking-wider no-wrap-text">香檳白</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 出席回函區塊 (隱藏式 Iframe 提交技術) -->
+    <section id="rsvp" class="py-20 px-4 sm:px-6 max-w-2xl mx-auto fade-section">
+        <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-md border border-morandi-warm/15 relative overflow-hidden">
+            <div class="text-center mb-10">
+                <p class="font-en text-xs sm:text-sm tracking-[0.3em] text-morandi-warm uppercase mb-2">R.S.V.P.</p>
+                <h2 class="text-2xl sm:text-3xl font-light tracking-[0.2em] text-morandi-charcoal">出席回函</h2>
+                <p class="text-xs sm:text-sm text-morandi-muted mt-3 tracking-[0.06em]">請於 2027年 03月 15日 前填寫，以便為您安排席次</p>
+            </div>
+
+            <!-- 隱藏式 Iframe 用於靜默提交 Google Form -->
+            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+            <!-- Google 表單：只提取 entry ID，絕無任何預填文字 -->
+            <form 
+                id="rsvpForm" 
+                action="https://docs.google.com/forms/d/e/1FAIpQLSegOTQPauDpUR8A339KR5QBmMq9aztlZVY2-p15ORMzPr8Yrg/formResponse" 
+                method="POST" 
+                target="hidden_iframe"
+                class="space-y-6"
+            >
+                <!-- 姓名 NAME -->
+                <div>
+                    <label for="entry_name" class="block text-sm font-medium text-morandi-charcoal mb-2 tracking-[0.08em]">
+                        姓名 <span class="font-en text-xs text-morandi-muted tracking-[0.15em] ml-1">NAME</span> <span class="text-morandi-warm">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="entry_name" 
+                        name="entry.1356514007" 
+                        required 
+                        placeholder="請輸入您的全名"
+                        class="form-input w-full px-4 py-3 rounded-xl bg-morandi-cream/60 border border-morandi-sand text-morandi-charcoal text-sm sm:text-base transition-all"
+                    >
+                </div>
+
+                <!-- 聯絡電話 PHONE -->
+                <div>
+                    <label for="entry_phone" class="block text-sm font-medium text-morandi-charcoal mb-2 tracking-[0.08em]">
+                        聯絡電話 <span class="font-en text-xs text-morandi-muted tracking-[0.15em] ml-1">PHONE</span> <span class="text-morandi-warm">*</span>
+                    </label>
+                    <input 
+                        type="tel" 
+                        id="entry_phone" 
+                        name="entry.504009052" 
+                        required 
+                        placeholder="請輸入您的手機號碼"
+                        class="form-input w-full px-4 py-3 rounded-xl bg-morandi-cream/60 border border-morandi-sand text-morandi-charcoal text-sm sm:text-base transition-all"
+                    >
+                </div>
+
+                <!-- 關係 RELATIONSHIP (下拉選單保持純中文) -->
+                <div>
+                    <label for="entry_relation" class="block text-sm font-medium text-morandi-charcoal mb-2 tracking-[0.08em]">
+                        與新人的關係 <span class="font-en text-xs text-morandi-muted tracking-[0.15em] ml-1">RELATIONSHIP</span> <span class="text-morandi-warm">*</span>
+                    </label>
+                    <select 
+                        id="entry_relation" 
+                        name="entry.439064838" 
+                        required
+                        class="form-input w-full px-4 py-3 rounded-xl bg-morandi-cream/60 border border-morandi-sand text-morandi-charcoal text-sm sm:text-base transition-all appearance-none"
+                    >
+                        <option value="" disabled selected>請選擇關係</option>
+                        <option value="男方親友">男方親友</option>
+                        <option value="女方親友">女方親友</option>
+                        <option value="雙方共同朋友">雙方共同朋友</option>
+                    </select>
+                </div>
+
+                <!-- 參加人數（包含您自己） GUESTS -->
+                <div>
+                    <label for="entry_guests" class="block text-sm font-medium text-morandi-charcoal mb-2 tracking-[0.08em]">
+                        參加人數（包含您自己） <span class="font-en text-xs text-morandi-muted tracking-[0.15em] ml-1">GUESTS</span> <span class="text-morandi-warm">*</span>
+                    </label>
+                    <input 
+                        type="number" 
+                        id="entry_guests" 
+                        name="entry.1571482632" 
+                        min="0" 
+                        max="10" 
+                        required 
+                        placeholder="若無法出席請填寫 0"
+                        class="form-input w-full px-4 py-3 rounded-xl bg-morandi-cream/60 border border-morandi-sand text-morandi-charcoal text-sm sm:text-base transition-all"
+                    >
+                </div>
+
+                <!-- 智能邏輯區塊：只有參加人數 > 0 時才顯示 -->
+                <div id="conditionalFields" class="hidden space-y-6 pt-2 border-t border-morandi-sand/70 transition-all duration-300">
+                    <!-- 飲食需求 DIETARY -->
+                    <div>
+                        <label for="entry_dietary" class="block text-sm font-medium text-morandi-charcoal mb-2 tracking-[0.08em]">
+                            飲食需求 <span class="font-en text-xs text-morandi-muted tracking-[0.15em] ml-1">DIETARY</span>
+                        </label>
+                        <select 
+                            id="entry_dietary" 
+                            name="entry.1684567359"
+                            class="form-input w-full px-4 py-3 rounded-xl bg-morandi-cream/60 border border-morandi-sand text-morandi-charcoal text-sm sm:text-base transition-all"
+                        >
+                            <option value="葷食">葷食</option>
+                            <option value="素食">素食</option>
+                            <option value="皆可（無特別禁忌）">皆可（無特別禁忌）</option>
+                        </select>
+                    </div>
+
+                    <!-- 兒童座椅 BABY CHAIR -->
+                    <div>
+                        <label for="entry_chair" class="block text-sm font-medium text-morandi-charcoal mb-2 tracking-[0.08em]">
+                            是否需要兒童椅 <span class="font-en text-xs text-morandi-muted tracking-[0.15em] ml-1">BABY CHAIR</span>
+                        </label>
+                        <select 
+                            id="entry_chair" 
+                            name="entry.527920261"
+                            class="form-input w-full px-4 py-3 rounded-xl bg-morandi-cream/60 border border-morandi-sand text-morandi-charcoal text-sm sm:text-base transition-all"
+                        >
+                            <option value="不需要">不需要</option>
+                            <option value="需要">需要</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 給新人的祝福 MESSAGE -->
+                <div>
+                    <label for="entry_message" class="block text-sm font-medium text-morandi-charcoal mb-2 tracking-[0.08em]">
+                        給新人的祝福 <span class="font-en text-xs text-morandi-muted tracking-[0.15em] ml-1">MESSAGE</span>
+                    </label>
+                    <textarea 
+                        id="entry_message" 
+                        name="entry.1984555657" 
+                        rows="3" 
+                        placeholder="寫下想對我們說的話..."
+                        class="form-input w-full px-4 py-3 rounded-xl bg-morandi-cream/60 border border-morandi-sand text-morandi-charcoal text-sm sm:text-base transition-all resize-none"
+                    ></textarea>
+                </div>
+
+                <!-- 送出按鈕 -->
+                <button 
+                    type="submit" 
+                    id="submitBtn"
+                    class="w-full py-3.5 px-6 rounded-full bg-morandi-warm text-white font-medium tracking-[0.2em] text-sm sm:text-base shadow-md hover:bg-[#c59362] active:scale-[0.98] transition-all"
+                >
+                    送出回函 <span class="font-en tracking-[0.15em] ml-1">SUBMIT</span>
+                </button>
+            </form>
+
+            <!-- 提交成功提示訊息 -->
+            <div id="successMessage" class="hidden text-center py-10 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-morandi-sage/15 text-morandi-sage flex items-center justify-center mx-auto">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-medium text-morandi-charcoal tracking-[0.15em]">已收到您的回覆</h3>
+                <p class="text-sm text-morandi-muted leading-relaxed">感謝您撥冗填寫，期待在 2027 年 4 月 17 日與您相見！</p>
+                <button type="button" id="resetBtn" class="mt-4 text-xs text-morandi-warm underline underline-offset-4 tracking-wider">重新填寫表單</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="py-12 text-center border-t border-morandi-warm/15 bg-white/40">
+        <p class="font-en text-2xl tracking-[0.2em] text-morandi-charcoal mb-2">Ming & Ruru</p>
+        <p class="font-en text-xs tracking-[0.25em] text-morandi-muted uppercase">April 17, 2027 • With Love</p>
+    </footer>
+
+    <!-- JavaScript 互動邏輯 -->
+    <script>
+        // 1. 藝術感倒數計時器邏輯 (目標時間：2027年4月17日 12:00:00)
+        const targetDate = new Date("2027-04-17T12:00:00+08:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 2. 摺疊面板 (Accordion) 互動
+        document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.closest('.accordion-item');
+                item.classList.toggle('active');
+            });
+        });
+
+        // 3. 智能表單邏輯：參加人數 > 0 才顯示飲食需求與兒童椅
+        const guestsInput = document.getElementById('entry_guests');
+        const conditionalFields = document.getElementById('conditionalFields');
+        const dietarySelect = document.getElementById('entry_dietary');
+        const chairSelect = document.getElementById('entry_chair');
+
+        function handleGuestChange() {
+            const count = parseInt(guestsInput.value, 10);
+            if (!isNaN(count) && count > 0) {
+                conditionalFields.classList.remove('hidden');
+            } else {
+                conditionalFields.classList.add('hidden');
+            }
+        }
+        guestsInput.addEventListener('input', handleGuestChange);
+        guestsInput.addEventListener('change', handleGuestChange);
+
+        // 4. 隱藏式 Iframe 表單提交處理
+        const rsvpForm = document.getElementById('rsvpForm');
+        const hiddenIframe = document.getElementById('hidden_iframe');
+        const successMessage = document.getElementById('successMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        let isSubmitted = false;
+
+        rsvpForm.addEventListener('submit', () => {
+            isSubmitted = true;
+            submitBtn.disabled = true;
+            submitBtn.innerText = '傳送中...';
+        });
+
+        hiddenIframe.addEventListener('load', () => {
+            if (isSubmitted) {
+                rsvpForm.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+                isSubmitted = false;
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '送出回函 <span class="font-en tracking-[0.15em] ml-1">SUBMIT</span>';
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            rsvpForm.reset();
+            handleGuestChange();
+            successMessage.classList.add('hidden');
+            rsvpForm.classList.remove('hidden');
+        });
+
+        // 5. 捲動淡入動畫 (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
