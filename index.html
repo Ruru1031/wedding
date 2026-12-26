@@ -118,22 +118,24 @@
     </nav>
 
     <!-- 首頁全螢幕封面區塊 -->
-    <header id="hero" class="relative w-full min-h-screen flex flex-col justify-center items-center overflow-hidden bg-[#1e1b18]">
+    <header id="hero" class="relative w-full min-h-[100dvh] flex flex-col justify-center items-center overflow-hidden bg-[#1e1b18]">
         <!-- 封面背景圖：手機版使用完整比例顯示(不切臉)搭配氛圍模糊底圖；電腦版維持全螢幕滿版 -->
         <div class="absolute inset-0 z-0 overflow-hidden">
-            <!-- 手機版專用氛圍模糊背景，填補上下留白，營造窄長型電影感 -->
+            <!-- 手機版專用氛圍模糊背景：加上 absolute inset-0 避免把主圖擠出畫面 -->
             <img 
                 src="https://i.postimg.cc/QMkD9Ymt/Gemini-Generated-Image-9473c4331fa11e9a.jpg" 
                 alt="" 
                 aria-hidden="true"
-                class="sm:hidden w-full h-full object-cover object-center blur-xl opacity-45 scale-110"
+                referrerpolicy="no-referrer"
+                class="sm:hidden absolute inset-0 w-full h-full object-cover object-center blur-xl opacity-45 scale-110"
             >
-            <!-- 主封面照片：手機版完整呈現不裁切左右臉部，電腦版全螢幕滿版 -->
+            <!-- 主封面照片：改用 absolute inset-0 確保手機瀏覽器圖層不跑版，並加上 no-referrer 避免圖床阻擋 -->
             <img 
                 src="https://i.postimg.cc/QMkD9Ymt/Gemini-Generated-Image-9473c4331fa11e9a.jpg" 
                 alt="Ming & Ruru Wedding Cover" 
-                class="relative z-10 w-full h-full object-contain sm:object-cover object-center sm:scale-105 transition-transform duration-1000"
-                onerror="this.src='https://placehold.co/1200x1600/f0ebe1/8c8580?text=Ming+%26+Ruru';"
+                referrerpolicy="no-referrer"
+                class="absolute inset-0 z-10 w-full h-full object-contain sm:object-cover object-center sm:scale-105 transition-transform duration-1000"
+                onerror="this.onerror=null; this.src='https://placehold.co/1200x1600/f0ebe1/8c8580?text=Ming+%26+Ruru';"
             >
             <div class="absolute inset-0 z-20 bg-gradient-to-b from-black/45 via-black/15 to-black/65"></div>
         </div>
